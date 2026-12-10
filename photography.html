@@ -51,9 +51,6 @@
     <img id="lb-img" src="" alt="">
   </div>
   <div class="lb-caption">
-    <div class="lb-caption-left">
-      <span class="lb-caption-meta" id="lb-meta"></span>
-    </div>
     <span class="lb-counter" id="lb-counter"></span>
   </div>
 </div>
@@ -67,55 +64,54 @@
    Each photo object:
    {
      src:      "photos/my-shot.jpg",   ← path to your image file
-     category: "Street",               ← shown in the lightbox caption
    }
    ═══════════════════════════════════════════════ */
 
 const PHOTOS = [
-  { src: 'photography/DSC09709 2.JPG',  category: 'Night' },
-  { src: 'photography/DSC09710 2.JPG',  category: 'Night' },
-  { src: 'photography/DSC09849 2.JPG',  category: 'Animals' },
-  { src: 'photography/DSC09852 2.JPG',  category: 'Animals' },
-  { src: 'photography/DSC09869 2.JPG',  category: 'Street' },
-  { src: 'photography/DSC09895 2.JPG',  category: 'Street' },
-  { src: 'photography/DSC09909 2.JPG',  category: 'Animals' },
-  { src: 'photography/IMG_0012 2.JPG',  category: 'Street' },
-  { src: 'photography/IMG_0014 2.JPG',  category: 'Street' },
-  { src: 'photography/IMG_0020 2.JPG',  category: 'Street' },
-  { src: 'photography/IMG_0024 2.JPG',  category: 'Street' },
-  { src: 'photography/IMG_0027 2.JPG',  category: 'Street' },
-  { src: 'photography/IMG_0056 2.JPG',  category: 'Street' },
-  { src: 'photography/IMG_0072 2.JPG',  category: 'Street' },
-  { src: 'photography/IMG_0075 2.JPG',  category: 'Street' },
-  { src: 'photography/IMG_0088 2.JPG',  category: 'Street' },
-  { src: 'photography/IMG_0131 2.JPG',  category: 'Street' },
-  { src: 'photography/IMG_0133 2.JPG',  category: 'Street' },
-  { src: 'photography/IMG_0134 2.JPG',  category: 'Street' },
-  { src: 'photography/IMG_0145 2.JPG',  category: 'Street' },
-  { src: 'photography/IMG_3027 2.jpg',  category: 'Street' },
-  { src: 'photography/IMG_4137 3.jpg',  category: 'Street' },
-  { src: 'photography/IMG_4137 4.jpg',  category: 'Street' },
-  { src: 'photography/IMG_4516 2.JPG',  category: 'Street' },
-  { src: 'photography/Image 2.jpg',  category: 'Train' },
-  { src: 'photography/P1020233 2.JPG',  category: 'Street' },
-  { src: 'photography/P1020297 2.JPG',  category: 'Street' },
-  { src: 'photography/P1020373 2.JPG',  category: 'Street' },
-  { src: 'photography/P1020434 2.JPG',  category: 'Street' },
-  { src: 'photography/P1020677 2.JPG',  category: 'Street' },
-  { src: 'photography/P1020695 2.JPG',  category: 'Street' },
-  { src: 'photography/P1020712 2.JPG',  category: 'Street' },
-  { src: 'photography/P1020713 2.JPG',  category: 'Street' },
-  { src: 'photography/P1030195 2.JPG',  category: 'Street' },
-  { src: 'photography/P1030203 2.JPG',  category: 'Street' },
-  { src: 'photography/P1030308 2.JPG',  category: 'Street' },
-  { src: 'photography/P1030360 2.JPG',  category: 'Street' },
-  { src: 'photography/P1030427 2.JPG',  category: 'Street' },
-  { src: 'photography/P1040242 2.JPG',  category: 'Street' },
-  { src: 'photography/P1040469 2.JPG',  category: 'Street' },
-  { src: 'photography/P1040665 2.JPG',  category: 'Street' },
-  { src: 'photography/P1040897 2.JPG',  category: 'Street' },
-  { src: 'photography/P1050630 2.JPG',  category: 'Street' },
-  { src: 'photography/P1050644 2.JPG',  category: 'Street' },
+  { src: 'photography/DSC09709 2.JPG' },
+  { src: 'photography/DSC09710 2.JPG' },
+  { src: 'photography/DSC09849 2.JPG' },
+  { src: 'photography/DSC09852 2.JPG' },
+  { src: 'photography/DSC09869 2.JPG' },
+  { src: 'photography/DSC09895 2.JPG' },
+  { src: 'photography/DSC09909 2.JPG' },
+  { src: 'photography/IMG_0012 2.JPG' },
+  { src: 'photography/IMG_0014 2.JPG' },
+  { src: 'photography/IMG_0020 2.JPG' },
+  { src: 'photography/IMG_0024 2.JPG' },
+  { src: 'photography/IMG_0027 2.JPG' },
+  { src: 'photography/IMG_0056 2.JPG' },
+  { src: 'photography/IMG_0072 2.JPG' },
+  { src: 'photography/IMG_0075 2.JPG' },
+  { src: 'photography/IMG_0088 2.JPG' },
+  { src: 'photography/IMG_0131 2.JPG' },
+  { src: 'photography/IMG_0133 2.JPG' },
+  { src: 'photography/IMG_0134 2.JPG' },
+  { src: 'photography/IMG_0145 2.JPG' },
+  { src: 'photography/IMG_3027 2.jpg' },
+  { src: 'photography/IMG_4137 3.jpg' },
+  { src: 'photography/IMG_4137 4.jpg' },
+  { src: 'photography/IMG_4516 2.JPG' },
+  { src: 'photography/Image 2.jpg' },
+  { src: 'photography/P1020233 2.JPG' },
+  { src: 'photography/P1020297 2.JPG' },
+  { src: 'photography/P1020373 2.JPG' },
+  { src: 'photography/P1020434 2.JPG' },
+  { src: 'photography/P1020677 2.JPG' },
+  { src: 'photography/P1020695 2.JPG' },
+  { src: 'photography/P1020712 2.JPG' },
+  { src: 'photography/P1020713 2.JPG' },
+  { src: 'photography/P1030195 2.JPG' },
+  { src: 'photography/P1030203 2.JPG' },
+  { src: 'photography/P1030308 2.JPG' },
+  { src: 'photography/P1030360 2.JPG' },
+  { src: 'photography/P1030427 2.JPG' },
+  { src: 'photography/P1040242 2.JPG' },
+  { src: 'photography/P1040469 2.JPG' },
+  { src: 'photography/P1040665 2.JPG' },
+  { src: 'photography/P1040897 2.JPG' },
+  { src: 'photography/P1050630 2.JPG' },
+  { src: 'photography/P1050644 2.JPG' },
 ];
 
 /* Photo count */
@@ -131,7 +127,7 @@ PHOTOS.forEach((photo, i) => {
   item.onclick = () => openLightbox(i);
 
   item.innerHTML = `
-    <img src="${photo.src}" alt="${photo.category} photo" loading="lazy">`;
+    <img src="${photo.src}" alt="Photograph" loading="lazy">`;
 
   masonry.appendChild(item);
 });
@@ -149,9 +145,8 @@ function renderLightbox() {
   const photo = PHOTOS[lbIndex];
   const img = document.getElementById('lb-img');
   img.src = photo.src;
-  img.alt = `${photo.category} photo`;
+  img.alt = 'Photograph';
 
-  document.getElementById('lb-meta').textContent = photo.category || '';
   document.getElementById('lb-counter').textContent = `${lbIndex + 1} / ${PHOTOS.length}`;
   document.getElementById('lb-prev').disabled = lbIndex === 0;
   document.getElementById('lb-next').disabled = lbIndex === PHOTOS.length - 1;
