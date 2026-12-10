@@ -1,5 +1,53 @@
 [
   {
+    "slug": "reconstruct-anything",
+    "title": "Reconstruct Anything",
+    "type": "Computer Vision · 3D Reconstruction",
+    "github": "https://github.com/andrearante12/reconstruct-anything",
+    "cardBlurb": "Adds real-world scale to Meta's VGGT, turning its unitless 3D reconstructions into metric depth.",
+    "basedOn": {
+      "label": "VGGT: Visual Geometry Grounded Transformer",
+      "authors": "Wang et al., CVPR 2025",
+      "url": "https://arxiv.org/abs/2503.11651"
+    },
+    "links": [
+      {
+        "label": "Slides (PDF)",
+        "url": "assets/projects/reconstruct-anything/slides.pdf"
+      },
+      {
+        "label": "Interactive 3D viewer",
+        "url": "assets/projects/reconstruct-anything/viewer.html"
+      }
+    ],
+    "media": [
+      {
+        "src": "assets/projects/reconstruct-anything/fountain_orbit.mp4",
+        "label": "23 photos of a fountain → 3D points and camera poses, one forward pass"
+      },
+      {
+        "src": "assets/projects/reconstruct-anything/robot_map.mp4",
+        "label": "Robot run: camera feed beside the 3D map built from it",
+        "fit": "contain"
+      },
+      {
+        "src": "assets/projects/reconstruct-anything/model.jpg",
+        "label": "Architecture: frozen VGGT plus my metric scale estimator",
+        "fit": "contain"
+      },
+      {
+        "src": "assets/projects/reconstruct-anything/estimator.jpg",
+        "label": "The scale estimator: a 2.2 M-parameter transformer on VGGT's camera tokens",
+        "fit": "contain"
+      },
+      {
+        "src": "assets/projects/reconstruct-anything/results.jpg",
+        "label": "Real-world evaluation on the robot run vs a depth camera",
+        "fit": "contain"
+      }
+    ]
+  },
+  {
     "slug": "imitation-arm",
     "title": "ImitationArm",
     "type": "Robotics · Hardware",
