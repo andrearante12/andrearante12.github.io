@@ -94,6 +94,40 @@
     ]
   },
   {
+    "slug": "magic",
+    "title": "MTG Tabletop",
+    "type": "Full-Stack · Multiplayer",
+    "github": "https://github.com/andrearante12/magic",
+    "cardBlurb": "A free online tabletop for Magic: The Gathering: try out any deck or play with friends, no physical cards needed.",
+    "media": [
+      {
+        "src": "assets/projects/magic/live-multiplayer.mp4",
+        "label": "Two players at the same table, live",
+        "fit": "contain"
+      },
+      {
+        "src": "assets/projects/magic/how-multiplayer-works.mp4",
+        "label": "How multiplayer works: one authoritative server, per-viewer redaction",
+        "fit": "contain"
+      },
+      {
+        "src": "assets/projects/magic/cast-commander.mp4",
+        "label": "Casting a commander from the command zone",
+        "fit": "contain"
+      },
+      {
+        "src": "assets/projects/magic/table.jpg",
+        "label": "The board",
+        "fit": "contain"
+      },
+      {
+        "src": "assets/projects/magic/context-menu.jpg",
+        "label": "Right-click card actions: counters, flip, reveal, move",
+        "fit": "contain"
+      }
+    ]
+  },
+  {
     "slug": "iot-smarthome",
     "title": "IoT Smart Home Network",
     "type": "IoT · Hardware",

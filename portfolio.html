@@ -6,7 +6,7 @@
 <title>Portfolio · Andre Arante</title>
 <meta name="description" content="Projects by Andre Arante in robotics, computer vision, and reinforcement learning.">
 <script src="assets/theme.js"></script>
-<link rel="stylesheet" href="assets/site.css?v=20261209">
+<link rel="stylesheet" href="assets/site.css?v=20261210">
 </head>
 <body>
 
@@ -69,11 +69,12 @@
   const slide = (m, i) => {
     const hide = i ? ' hidden' : '';
     const label = esc(m.label || '');
+    const cls = m.fit === 'contain' ? 'item-thumb contain' : 'item-thumb';
     if (m.replay || m.synth) return `<div class="car-slide" data-label="${label}" data-fp="${fpItems.push(m) - 1}"${hide}></div>`;
     if (/\.(webm|mp4|mov)$/i.test(m.src))
       // only the first video loads up front; the rest get their src when shown
-      return `<div class="car-slide" data-label="${label}"${hide}><video class="item-thumb" ${i ? 'data-src' : 'src'}="${esc(m.src)}" ${i ? '' : 'autoplay '}loop muted playsinline preload="${i ? 'none' : 'auto'}" aria-label="${label}"></video></div>`;
-    return `<div class="car-slide" data-label="${label}"${hide}><img class="item-thumb" src="${esc(m.src)}" alt="${label}" loading="lazy"></div>`;
+      return `<div class="car-slide" data-label="${label}"${hide}><video class="${cls}" ${i ? 'data-src' : 'src'}="${esc(m.src)}" ${i ? '' : 'autoplay '}loop muted playsinline preload="${i ? 'none' : 'auto'}" aria-label="${label}"></video></div>`;
+    return `<div class="car-slide" data-label="${label}"${hide}><img class="${cls}" src="${esc(m.src)}" alt="${label}" loading="lazy"></div>`;
   };
   const media = p => p.media || [];
 

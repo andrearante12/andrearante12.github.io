@@ -123,6 +123,8 @@
   }
   /* filmed vertically: show the whole frame at its own shape instead of a 16:10 crop */
   .item-thumb.portrait { width: auto; max-width: 100%; height: min(70vh, 480px); aspect-ratio: auto; object-fit: contain; }
+  /* `fit: "contain"` in projects.json: full column width at the media's own shape, no 16:10 crop and no letterbox */
+  .item-thumb.contain { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; background: none; }
 
   /* ── CV entries (index.html) ── */
   .cv-lead { font-size: 15px; color: var(--muted); margin: -8px 0 32px; }
