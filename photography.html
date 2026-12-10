@@ -26,21 +26,16 @@
   <div class="photo-hero">
     <h1 class="section-title">Photography</h1>
     <p>Shot across Washington DC, Seoul, Tokyo and Shanghai.</p>
-    <p class="photo-count"><span id="total-count">0 photos</span> · <span id="category-list"></span></p>
+    <p class="photo-count"><span id="total-count">0 photos</span></p>
   </div>
 
   <div class="filter-bar" id="filter-bar">
-    <button class="filter-btn active" data-filter="all" onclick="filterGallery('all', this)">All</button>
-    <!-- Category buttons are injected by JS based on PHOTOS data -->
     <button class="filter-btn shuffle-btn" id="shuffle-btn" onclick="shuffleGallery()">
       <svg id="shuffle-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:5px"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>Shuffle
     </button>
   </div>
 
   <div class="masonry" id="masonry"></div>
-  <div class="empty-state" id="empty-state">
-    <p>No photos in this category yet.</p>
-  </div>
 </div>
 
 <footer>
@@ -72,7 +67,7 @@
    Each photo object:
    {
      src:      "photos/my-shot.jpg",   ← path to your image file
-     category: "Street",               ← must match a filter button; shown in the lightbox
+     category: "Street",               ← shown in the lightbox caption
    }
    ═══════════════════════════════════════════════ */
 
@@ -123,32 +118,15 @@ const PHOTOS = [
   { src: 'photography/P1050644 2.JPG',  category: 'Street' },
 ];
 
-/* ── Build category list from data ── */
-const categories = ['all', ...new Set(PHOTOS.map(p => p.category))];
-
-/* Inject filter buttons */
-const filterBar = document.getElementById('filter-bar');
-categories.slice(1).forEach(cat => {
-  const btn = document.createElement('button');
-  btn.className = 'filter-btn';
-  btn.dataset.filter = cat;
-  btn.textContent = cat;
-  btn.onclick = () => filterGallery(cat, btn);
-  filterBar.insertBefore(btn, document.getElementById('shuffle-btn'));
-});
-
-/* Update photo count and category list */
+/* Photo count */
 document.getElementById('total-count').textContent = PHOTOS.length + ' photos';
-document.getElementById('category-list').textContent = categories.slice(1).join(' · ');
 
 /* ── Build grid ── */
 const masonry = document.getElementById('masonry');
-let currentFilter = 'all';
 
 PHOTOS.forEach((photo, i) => {
   const item = document.createElement('div');
   item.className = 'photo-item';
-  item.dataset.category = photo.category;
   item.dataset.index = i;
   item.onclick = () => openLightbox(i);
 
@@ -158,57 +136,30 @@ PHOTOS.forEach((photo, i) => {
   masonry.appendChild(item);
 });
 
-/* ── Filter ── */
-function filterGallery(cat, btn) {
-  currentFilter = cat;
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-
-  const items = document.querySelectorAll('.photo-item');
-  let visible = 0;
-  items.forEach(item => {
-    const match = cat === 'all' || item.dataset.category === cat;
-    item.classList.toggle('hidden', !match);
-    if (match) visible++;
-  });
-
-  document.getElementById('empty-state').classList.toggle('visible', visible === 0);
-}
-
 /* ── Lightbox ── */
 let lbIndex = 0;
-let lbFiltered = [];
-
-function getFilteredPhotos() {
-  return currentFilter === 'all'
-    ? PHOTOS
-    : PHOTOS.filter(p => p.category === currentFilter);
-}
 
 function openLightbox(globalIdx) {
-  lbFiltered = getFilteredPhotos();
-  const photo = PHOTOS[globalIdx];
-  lbIndex = lbFiltered.indexOf(photo);
-  if (lbIndex === -1) { lbFiltered = PHOTOS; lbIndex = globalIdx; }
+  lbIndex = globalIdx;
   renderLightbox();
   document.getElementById('lightbox').classList.add('active');
 }
 
 function renderLightbox() {
-  const photo = lbFiltered[lbIndex];
+  const photo = PHOTOS[lbIndex];
   const img = document.getElementById('lb-img');
   img.src = photo.src;
   img.alt = `${photo.category} photo`;
 
   document.getElementById('lb-meta').textContent = photo.category || '';
-  document.getElementById('lb-counter').textContent = `${lbIndex + 1} / ${lbFiltered.length}`;
+  document.getElementById('lb-counter').textContent = `${lbIndex + 1} / ${PHOTOS.length}`;
   document.getElementById('lb-prev').disabled = lbIndex === 0;
-  document.getElementById('lb-next').disabled = lbIndex === lbFiltered.length - 1;
+  document.getElementById('lb-next').disabled = lbIndex === PHOTOS.length - 1;
 }
 
 function lbNav(dir) {
   const next = lbIndex + dir;
-  if (next < 0 || next >= lbFiltered.length) return;
+  if (next < 0 || next >= PHOTOS.length) return;
   lbIndex = next;
   renderLightbox();
 }
