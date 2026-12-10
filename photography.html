@@ -57,7 +57,6 @@
   </div>
   <div class="lb-caption">
     <div class="lb-caption-left">
-      <span class="lb-caption-title" id="lb-title"></span><br>
       <span class="lb-caption-meta" id="lb-meta"></span>
     </div>
     <span class="lb-counter" id="lb-counter"></span>
@@ -73,57 +72,55 @@
    Each photo object:
    {
      src:      "photos/my-shot.jpg",   ← path to your image file
-     title:    "Golden Hour",          ← shown on hover + lightbox caption
-     location: "Washington, DC",       ← shown in lightbox caption
-     category: "Street",               ← must match one of the filter buttons
+     category: "Street",               ← must match a filter button; shown in the lightbox
    }
    ═══════════════════════════════════════════════ */
 
 const PHOTOS = [
-  { src: 'photography/DSC09709 2.JPG',  title: 'Trains in Motion I',  location: 'Tokyo Tower', category: 'Night' },
-  { src: 'photography/DSC09710 2.JPG',  title: 'Trains in Motion I',  location: 'Tokyo Tower', category: 'Night' },
-  { src: 'photography/DSC09849 2.JPG',  title: 'Sashimi I',  location: 'Ginza, Tokyo', category: 'Animals' },
-  { src: 'photography/DSC09852 2.JPG',  title: 'Sashimi II',  location: 'Ginza, Tokyo', category: 'Animals' },
-  { src: 'photography/DSC09869 2.JPG',  title: 'Aquarium Archway',  location: 'Ginza, Tokyo', category: 'Street' },
-  { src: 'photography/DSC09895 2.JPG',  title: 'Aquarium Date',  location: 'Ginza, Tokyo', category: 'Street' },
-  { src: 'photography/DSC09909 2.JPG',  title: 'Sashimi III',  location: 'Ginza, Tokyo', category: 'Animals' },
-  { src: 'photography/IMG_0012 2.JPG',  title: 'IMG_0012',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/IMG_0014 2.JPG',  title: 'IMG_0014',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/IMG_0020 2.JPG',  title: 'IMG_0020',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/IMG_0024 2.JPG',  title: 'IMG_0024',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/IMG_0027 2.JPG',  title: 'IMG_0027',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/IMG_0056 2.JPG',  title: 'IMG_0056',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/IMG_0072 2.JPG',  title: 'IMG_0072',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/IMG_0075 2.JPG',  title: 'IMG_0075',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/IMG_0088 2.JPG',  title: 'IMG_0088',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/IMG_0131 2.JPG',  title: 'IMG_0131',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/IMG_0133 2.JPG',  title: 'IMG_0133',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/IMG_0134 2.JPG',  title: 'IMG_0134',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/IMG_0145 2.JPG',  title: 'IMG_0145',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/IMG_3027 2.jpg',  title: 'IMG_3027',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/IMG_4137 3.jpg',  title: 'IMG_4137',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/IMG_4137 4.jpg',  title: 'IMG_4137 (2)', location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/IMG_4516 2.JPG',  title: 'IMG_4516',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/Image 2.jpg',     title: 'Trains in Motion III',     location: 'Tokyo', category: 'Train' },
-  { src: 'photography/P1020233 2.JPG',  title: 'P1020233',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/P1020297 2.JPG',  title: 'P1020297',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/P1020373 2.JPG',  title: 'P1020373',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/P1020434 2.JPG',  title: 'P1020434',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/P1020677 2.JPG',  title: 'P1020677',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/P1020695 2.JPG',  title: 'P1020695',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/P1020712 2.JPG',  title: 'P1020712',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/P1020713 2.JPG',  title: 'P1020713',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/P1030195 2.JPG',  title: 'P1030195',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/P1030203 2.JPG',  title: 'P1030203',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/P1030308 2.JPG',  title: 'P1030308',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/P1030360 2.JPG',  title: 'P1030360',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/P1030427 2.JPG',  title: 'P1030427',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/P1040242 2.JPG',  title: 'P1040242',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/P1040469 2.JPG',  title: 'P1040469',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/P1040665 2.JPG',  title: 'P1040665',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/P1040897 2.JPG',  title: 'P1040897',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/P1050630 2.JPG',  title: 'P1050630',  location: 'Washington, DC', category: 'Street' },
-  { src: 'photography/P1050644 2.JPG',  title: 'P1050644',  location: 'Washington, DC', category: 'Street' },
+  { src: 'photography/DSC09709 2.JPG',  category: 'Night' },
+  { src: 'photography/DSC09710 2.JPG',  category: 'Night' },
+  { src: 'photography/DSC09849 2.JPG',  category: 'Animals' },
+  { src: 'photography/DSC09852 2.JPG',  category: 'Animals' },
+  { src: 'photography/DSC09869 2.JPG',  category: 'Street' },
+  { src: 'photography/DSC09895 2.JPG',  category: 'Street' },
+  { src: 'photography/DSC09909 2.JPG',  category: 'Animals' },
+  { src: 'photography/IMG_0012 2.JPG',  category: 'Street' },
+  { src: 'photography/IMG_0014 2.JPG',  category: 'Street' },
+  { src: 'photography/IMG_0020 2.JPG',  category: 'Street' },
+  { src: 'photography/IMG_0024 2.JPG',  category: 'Street' },
+  { src: 'photography/IMG_0027 2.JPG',  category: 'Street' },
+  { src: 'photography/IMG_0056 2.JPG',  category: 'Street' },
+  { src: 'photography/IMG_0072 2.JPG',  category: 'Street' },
+  { src: 'photography/IMG_0075 2.JPG',  category: 'Street' },
+  { src: 'photography/IMG_0088 2.JPG',  category: 'Street' },
+  { src: 'photography/IMG_0131 2.JPG',  category: 'Street' },
+  { src: 'photography/IMG_0133 2.JPG',  category: 'Street' },
+  { src: 'photography/IMG_0134 2.JPG',  category: 'Street' },
+  { src: 'photography/IMG_0145 2.JPG',  category: 'Street' },
+  { src: 'photography/IMG_3027 2.jpg',  category: 'Street' },
+  { src: 'photography/IMG_4137 3.jpg',  category: 'Street' },
+  { src: 'photography/IMG_4137 4.jpg',  category: 'Street' },
+  { src: 'photography/IMG_4516 2.JPG',  category: 'Street' },
+  { src: 'photography/Image 2.jpg',  category: 'Train' },
+  { src: 'photography/P1020233 2.JPG',  category: 'Street' },
+  { src: 'photography/P1020297 2.JPG',  category: 'Street' },
+  { src: 'photography/P1020373 2.JPG',  category: 'Street' },
+  { src: 'photography/P1020434 2.JPG',  category: 'Street' },
+  { src: 'photography/P1020677 2.JPG',  category: 'Street' },
+  { src: 'photography/P1020695 2.JPG',  category: 'Street' },
+  { src: 'photography/P1020712 2.JPG',  category: 'Street' },
+  { src: 'photography/P1020713 2.JPG',  category: 'Street' },
+  { src: 'photography/P1030195 2.JPG',  category: 'Street' },
+  { src: 'photography/P1030203 2.JPG',  category: 'Street' },
+  { src: 'photography/P1030308 2.JPG',  category: 'Street' },
+  { src: 'photography/P1030360 2.JPG',  category: 'Street' },
+  { src: 'photography/P1030427 2.JPG',  category: 'Street' },
+  { src: 'photography/P1040242 2.JPG',  category: 'Street' },
+  { src: 'photography/P1040469 2.JPG',  category: 'Street' },
+  { src: 'photography/P1040665 2.JPG',  category: 'Street' },
+  { src: 'photography/P1040897 2.JPG',  category: 'Street' },
+  { src: 'photography/P1050630 2.JPG',  category: 'Street' },
+  { src: 'photography/P1050644 2.JPG',  category: 'Street' },
 ];
 
 /* ── Build category list from data ── */
@@ -156,11 +153,7 @@ PHOTOS.forEach((photo, i) => {
   item.onclick = () => openLightbox(i);
 
   item.innerHTML = `
-    <img src="${photo.src}" alt="${photo.title}" loading="lazy">
-    <div class="photo-overlay">
-      <div class="photo-overlay-title">${photo.title}</div>
-      <div class="photo-overlay-meta">${[photo.category, photo.location].filter(Boolean).join(' · ')}</div>
-    </div>`;
+    <img src="${photo.src}" alt="${photo.category} photo" loading="lazy">`;
 
   masonry.appendChild(item);
 });
@@ -205,10 +198,9 @@ function renderLightbox() {
   const photo = lbFiltered[lbIndex];
   const img = document.getElementById('lb-img');
   img.src = photo.src;
-  img.alt = photo.title;
+  img.alt = `${photo.category} photo`;
 
-  document.getElementById('lb-title').textContent = photo.title;
-  document.getElementById('lb-meta').textContent = [photo.category, photo.location].filter(Boolean).join(' · ');
+  document.getElementById('lb-meta').textContent = photo.category || '';
   document.getElementById('lb-counter').textContent = `${lbIndex + 1} / ${lbFiltered.length}`;
   document.getElementById('lb-prev').disabled = lbIndex === 0;
   document.getElementById('lb-next').disabled = lbIndex === lbFiltered.length - 1;
