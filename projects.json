@@ -12,6 +12,10 @@
     },
     "links": [
       {
+        "label": "Report (PDF)",
+        "url": "assets/projects/reconstruct-anything/report.pdf"
+      },
+      {
         "label": "Slides (PDF)",
         "url": "assets/projects/reconstruct-anything/slides.pdf"
       },
