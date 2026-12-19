@@ -22,7 +22,7 @@
   </div>
 </nav>
 
-<div class="page">
+<div class="page page-wide">
   <aside class="sidebar">
     <!-- Drop a square photo at assets/headshot.jpg and it replaces the initials. -->
     <div class="avatar"><img src="assets/headshot.jpg" alt="Andre Arante" onerror="this.remove()"><span>AA</span></div>
@@ -78,7 +78,7 @@
   };
   const media = p => p.media || [];
 
-  list.innerHTML = projects.filter(p => !p.research).map(p => {
+  list.innerHTML = projects.filter(p => !p.research && !p.hide).map(p => {
     const status = p.status ? `<span class="item-status">${esc(p.status)}</span>` : '';
     return `<article class="item">
       <h3 class="item-title">${p.github
@@ -88,16 +88,16 @@
       <p class="item-desc">${esc(p.cardBlurb)}</p>
       ${p.basedOn ? `<p class="item-based">Builds on <a href="${esc(p.basedOn.url)}" target="_blank" rel="noopener">${esc(p.basedOn.label)}</a>${p.basedOn.authors ? ` (${esc(p.basedOn.authors)})` : ''}</p>` : ''}
       ${(p.links || []).length ? `<p class="item-links">${p.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</p>` : ''}
-      ${media(p).length ? `<div class="car"><div class="car-nav"></div>${media(p).map(slide).join('')}</div>` : ''}
+      ${media(p).length ? `<div class="car">${media(p).map(slide).join('')}<div class="car-nav"></div></div>` : ''}
     </article>`;
   }).join('');
 
   const netViz = fpItems.length && new Promise(resolve => {
     const css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = 'assets/net-viz.css?v=20261121';
+    css.href = 'assets/net-viz.css?v=20261215c';
     const js = document.createElement('script');
-    js.src = 'assets/net-viz.js?v=20261121';
+    js.src = 'assets/net-viz.js?v=20261215c';
     let pending = 2;
     const go = () => { if (--pending === 0) resolve(window.NetViz); };
     css.onload = css.onerror = go;

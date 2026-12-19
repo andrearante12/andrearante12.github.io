@@ -231,15 +231,23 @@
   .abar .name, .abar .pct, .gauge-labels { font-size: 0.56rem; }
   .abar .track, .gauge-track { height: 0.45rem; }
 }
-/* Too narrow for clip + both panels across: clip on top, the panels still one row. */
+/* Too narrow for clip + both panels across: clip down the left, the two panels
+ * stacked beside it. Keeps the card short instead of three full-width bands. */
 @container (max-width: 640px) {
   .demo-stage {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    grid-template-rows: auto auto auto minmax(25rem, auto);
-    grid-template-areas: "ctl ctl" "meta meta" "clip clip" "net out";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas: "ctl ctl" "meta meta" "clip net" "clip out";
   }
   .net-meta { justify-content: flex-start; }
-  .demo-stage .clip-slot { aspect-ratio: 16 / 9; }
+  .demo-stage .clip-slot { aspect-ratio: auto; min-height: 0; }
+  .net-embed [data-nv="net"] { min-height: 0; }
+  /* the state -> net -> action artwork is decorative and the tallest thing in
+     the panel; at card width it costs more height than it is worth */
+  .nv-canvas, .net-embed [data-nv="net"] > .nv-link { display: none; }
+  .net-embed .panel { padding: 0.5rem 0.45rem; }
+  .field { margin-bottom: 0.4rem; }
+  .abar { margin-bottom: 0.06rem; }
 }
 @container (max-width: 400px) {
   .demo-stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "ctl" "meta" "clip" "net" "out"; }

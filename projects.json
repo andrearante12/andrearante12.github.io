@@ -104,10 +104,10 @@
   },
   {
     "slug": "minecraft-rl",
-    "title": "Minecraft Parkour RL",
+    "title": "Learning from Experience in Minecraft",
     "type": "Reinforcement Learning · Simulation",
     "github": "https://github.com/andrearante12/Minecraft-Reinforcement-Learning",
-    "cardBlurb": "A modular framework on Project Malmo for training RL agents in fully customizable Minecraft environments. Demo includes successful parkour and bridging agents, with ongoing work into integration with world models for longer horizon tasks such as hunting for food.",
+    "cardBlurb": "A modular framework on Project Malmo for training RL agents in fully customizable Minecraft environments. Parkour and bridging agents learn from real game time alone, with PPO written from scratch, a curriculum scheduler and an imitation-learning pipeline. The follow-up project, World Models in Minecraft, replaces that real experience with imagined rollouts.",
     "media": [
       {
         "src": "videos/minecraft_parkour.webm",
@@ -124,6 +124,61 @@
         "replay": "data/minecraft_bridging_replay.json",
         "synth": "bridging",
         "kicker": "clip · F5"
+      }
+    ],
+    "links": [
+      {
+        "label": "Report (PDF)",
+        "url": "assets/projects/minecraft-rl/report.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "minecraft-world-model",
+    "title": "World Models in Minecraft",
+    "type": "Reinforcement Learning · World Models",
+    "github": "https://github.com/andrearante12/Minecraft-Reinforcement-Learning",
+    "cardBlurb": "A Dreamer-style latent world model that learns to hunt by training its policy inside its own imagination, so most of its practice costs GPU time instead of game time. Built on the MalmoRL framework from Learning from Experience in Minecraft, and run head to head against PPO and against DreamerV1 on the same inputs, reward and step budget.",
+    "basedOn": {
+      "label": "Dream to Control: Learning Behaviors by Latent Imagination",
+      "authors": "Hafner et al., ICLR 2020",
+      "url": "https://arxiv.org/abs/1912.01603"
+    },
+    "links": [
+      {
+        "label": "Report (PDF)",
+        "url": "assets/projects/minecraft-world-model/report.pdf"
+      }
+    ],
+    "media": [
+      {
+        "src": "assets/projects/minecraft-world-model/architecture.png",
+        "label": "The agent: frozen DINOv2 features into an RSSM, with actor, critic and planner on top",
+        "fit": "contain"
+      },
+      {
+        "src": "assets/projects/minecraft-world-model/lookahead_planner.png",
+        "label": "The lookahead planner: imagine a few futures for each candidate action, then play the best",
+        "fit": "contain"
+      },
+      {
+        "src": "assets/projects/minecraft-world-model/successful_hunts.mp4",
+        "label": "Four successful hunts at once, from the agent's own camera",
+        "poster": "assets/projects/minecraft-world-model/meadow.jpg"
+      },
+      {
+        "src": "assets/projects/minecraft-world-model/biome_navigation.mp4",
+        "label": "The harder task: a natural biome where terrain hides the cows"
+      },
+      {
+        "src": "assets/projects/minecraft-world-model/bench_kills.png",
+        "label": "Four-biome benchmark: ours leads PPO 22 kills to 18, while plain DreamerV1 never scores",
+        "fit": "contain"
+      },
+      {
+        "src": "assets/projects/minecraft-world-model/policy_probe.png",
+        "label": "The policy probe: walking toward visible prey rose from 12 % to 77 % once the shaping rewards stopped cancelling out",
+        "fit": "contain"
       }
     ]
   },
@@ -177,7 +232,8 @@
         "label": "Right-click card actions: counters, flip, reveal, move",
         "fit": "contain"
       }
-    ]
+    ],
+    "hide": true
   },
   {
     "slug": "iot-smarthome",
@@ -189,6 +245,7 @@
       {
         "src": "assets/projects/iot-smarthome.jpg"
       }
-    ]
+    ],
+    "hide": true
   }
 ]
