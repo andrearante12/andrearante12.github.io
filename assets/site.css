@@ -135,6 +135,30 @@
   .item-thumb.portrait { width: auto; max-width: 100%; height: min(70vh, 480px); aspect-ratio: auto; object-fit: contain; }
   /* `fit: "contain"` in projects.json: full column width at the media's own shape, no 16:10 crop and no letterbox */
   .item-thumb.contain { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; background: none; }
+  /* Full-screen button on every project and publication image or video (assets/fullscreen.js).
+     Always shown, not on hover only, so it works on touch screens. */
+  .fs-host { position: relative; }
+  .car-slide.fs-host:has(> .portrait) { width: fit-content; max-width: 100%; }  /* keeps the button on a narrow portrait frame */
+  .fs-btn {
+    -webkit-appearance: none; appearance: none; margin: 0; padding: 0; line-height: 0;
+    position: absolute; top: 8px; right: 8px; z-index: 3; width: 32px; height: 32px;
+    display: grid; place-items: center; border: 0; border-radius: 4px; cursor: pointer;
+    background: rgba(20, 18, 15, .55); color: #fff;
+  }
+  .fs-btn:hover, .fs-btn:focus-visible { background: rgba(20, 18, 15, .85); }
+  .fs-btn:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+  .fs-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  /* full screen shows the whole frame on black, whatever crop the card uses */
+  .fs-host > img:fullscreen, .fs-host > video:fullscreen {
+    width: 100%; height: 100%; max-width: none; max-height: none; aspect-ratio: auto;
+    object-fit: contain; background: #000; border: 0; border-radius: 0;
+  }
+  .fs-host > img:-webkit-full-screen, .fs-host > video:-webkit-full-screen {
+    width: 100%; height: 100%; max-width: none; max-height: none; aspect-ratio: auto;
+    object-fit: contain; background: #000; border: 0; border-radius: 0;
+  }
+  /* a policy replay slide goes full screen whole: clip and panels on the page colour */
+  .fs-host:fullscreen { background: var(--bg); padding: 24px; overflow: auto; display: flex; flex-direction: column; justify-content: center; }
 
   /* ── CV entries (index.html) ── */
   .cv-lead { font-size: 15px; color: var(--muted); margin: -8px 0 32px; }

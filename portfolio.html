@@ -6,7 +6,8 @@
 <title>Portfolio · Andre Arante</title>
 <meta name="description" content="Projects by Andre Arante in robotics, computer vision, and reinforcement learning.">
 <script src="assets/theme.js"></script>
-<link rel="stylesheet" href="assets/site.css?v=20261210">
+<script src="assets/fullscreen.js?v=20261219"></script>
+<link rel="stylesheet" href="assets/site.css?v=20261219">
 </head>
 <body>
 
@@ -70,11 +71,11 @@
     const hide = i ? ' hidden' : '';
     const label = esc(m.label || '');
     const cls = m.fit === 'contain' ? 'item-thumb contain' : 'item-thumb';
-    if (m.replay || m.synth) return `<div class="car-slide" data-label="${label}" data-fp="${fpItems.push(m) - 1}"${hide}></div>`;
+    if (m.replay || m.synth) return `<div class="car-slide fs-host" data-label="${label}" data-fp="${fpItems.push(m) - 1}"${hide}></div>`;
     if (/\.(webm|mp4|mov)$/i.test(m.src))
       // only the first video loads up front; the rest get their src when shown
-      return `<div class="car-slide" data-label="${label}"${hide}><video class="${cls}" ${i ? 'data-src' : 'src'}="${esc(m.src)}" ${i ? '' : 'autoplay '}loop muted playsinline preload="${i ? 'none' : 'auto'}" aria-label="${label}"></video></div>`;
-    return `<div class="car-slide" data-label="${label}"${hide}><img class="${cls}" src="${esc(m.src)}" alt="${label}" loading="lazy"></div>`;
+      return `<div class="car-slide fs-host" data-label="${label}"${hide}><video class="${cls}" ${i ? 'data-src' : 'src'}="${esc(m.src)}" ${i ? '' : 'autoplay '}loop muted playsinline preload="${i ? 'none' : 'auto'}" aria-label="${label}"></video>${FS_BTN}</div>`;
+    return `<div class="car-slide fs-host" data-label="${label}"${hide}><img class="${cls}" src="${esc(m.src)}" alt="${label}" loading="lazy">${FS_BTN}</div>`;
   };
   const media = p => p.media || [];
 
@@ -118,7 +119,9 @@
         s.hidden = j !== cur;
         if (j === cur && s.dataset.fp && !s.dataset.mounted) {
           s.dataset.mounted = '1';
-          netViz.then(nv => nv.embed(s, fpItems[+s.dataset.fp], ''));
+          // embed() replaces the slide's markup, so the full-screen button goes in after it, on the
+          // clip's corner (the slide's own top right is the replay's scrub bar)
+          netViz.then(nv => { nv.embed(s, fpItems[+s.dataset.fp], ''); (s.querySelector('.clip-slot') || s).insertAdjacentHTML('beforeend', FS_BTN); });
         }
         const v = s.querySelector('video');
         if (!v) return;
