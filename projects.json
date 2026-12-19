@@ -85,8 +85,24 @@
     "cardBlurb": "Senior capstone: a fleet of autonomous mobile robots built for collaborative delivery logistics in warehouse enviornments. Designed for rapid deployment in unmapped indoor spaces — building maps with RGB-D SLAM and splitting work through decentralized task allocation.",
     "media": [
       {
-        "src": "assets/projects/sortbots/pick_and_place.gif",
-        "label": "Warehouse pick and place with a magnetic end effector"
+        "src": "assets/projects/sortbots/exploration.mp4",
+        "label": "Exploration: mapping an unknown lab in 3D with RTAB-Map, about 9×",
+        "fit": "contain"
+      },
+      {
+        "src": "assets/projects/sortbots/reconstruction_steps.jpg",
+        "label": "From camera to 3D map: point cloud, voxels, then drop spots",
+        "fit": "contain"
+      },
+      {
+        "src": "assets/projects/sortbots/package_tasks.mp4",
+        "label": "Package tasks: boxes picked up at A and delivered to B and C, 12×",
+        "fit": "contain"
+      },
+      {
+        "src": "assets/projects/sortbots/obstacle_avoidance_grid.mp4",
+        "label": "Obstacle avoidance: 9 simulated test cases, all passing",
+        "fit": "contain"
       },
       {
         "src": "assets/projects/sortbots/slam_feature_mapping.gif",
